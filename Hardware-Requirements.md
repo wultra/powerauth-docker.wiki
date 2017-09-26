@@ -1,9 +1,9 @@
-The HW requirements for the default Docker images are very low and any commodity hardware will be able to run the software nicely. If in doubt, use following HW configuration:
+The HW requirements for the default Docker images are very low and any current commodity hardware will be able to run the software nicely. If in doubt, use following HW configuration:
 
 - 4GB RAM
 - 16GB free disk space
 - CPU 4×core, 2.0GHz
 
-# Database Storage
+## Database Storage
 
 The free disk space does not include storage required for the database. The required database space greatly depends on the number of transactions that will be authorized via the system. Note that while we include MySQL Docker images in the distribution, you should always use externally mapped database for production. Since the data stored in the database may be needed to provide and authorization prove for given transaction, the data should not be deleted (and should be archived). As a result, practical requirement for the database is an "infinite growth" - the storage allocated for the database has to be large enough.
