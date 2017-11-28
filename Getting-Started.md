@@ -20,6 +20,8 @@ First, clone the repository with Docker related files:
 $ git clone https://github.com/lime-company/powerauth-docker.git
 ```
 
+### 2. Add Required Software
+
 Then, add following files in the cloned repository:
 
 - WAR files with required PowerAuth applications, see `deploy/images/readme.txt` for details.
@@ -27,7 +29,7 @@ Then, add following files in the cloned repository:
 
 _Note: While you need to provide Oracle JDBC driver, we do not provide Docker images with Oracle database. Driver file (`ojdbc6.jar`) is mainly required in a real production database, in case applications are configured so that they point to a production Oracle DB._
 
-### 2. Configure
+### 3. Configure
 
 If you don't not do anything with the configuration, everything will just work on your local machine.
 
@@ -46,7 +48,7 @@ docker-compose up -d
 
 Finally, you can edit PowerAuth Admin users by modifying `deploy/data/ldap/ldap-local.ldiff` file.
 
-### 3. Build
+### 4. Build
 
 Run `build.sh` command from the root of the repository, wait for the images to be built.
 
@@ -54,7 +56,7 @@ Run `build.sh` command from the root of the repository, wait for the images to b
 $ sh build.sh
 ```
 
-### 4. Run
+### 5. Run
 
 Run Docker Compose in the root folder:
 
