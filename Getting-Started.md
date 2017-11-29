@@ -56,6 +56,18 @@ Run `build.sh` command from the root of the repository, wait for the images to b
 $ sh build.sh
 ```
 
+This will build all images, tagged as `latest` (latest tag is always produced) and also `${PRODUCT_VERSION}.${BUILD_NUMBER}`. By default, following values are used:
+
+- `${PRODUCT_VERSION}` - Based on PowerAuth stack product version, for example "2017.11".
+- `${BUILD_NUMBER}` - Current Unix timestamp (seconds).
+
+Resulting tag name may look like this: `2017.11.1511954657`.
+
+You may override the tag name by overriding either:
+
+- `BUILD` variable - `BUILD=1 sh build.sh` will result in tags `latest` and `2017.11.1`.
+- `TAG` variable - `TAG=1.0.1 sh build.sh` will result in tags `latest` and `1.0.1`.
+
 ### 5. Run
 
 Run Docker Compose in the root folder:
