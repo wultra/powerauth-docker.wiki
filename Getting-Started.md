@@ -54,7 +54,7 @@ $ sh build.sh
 
 This will build all images, tagged as `latest` (latest tag is always produced) and also `${PRODUCT_VERSION}.${BUILD_NUMBER}`. By default, following values are used:
 
-- `${PRODUCT_VERSION}` - Based on PowerAuth stack product version, for example "2017.11".
+- `${PRODUCT_VERSION}` - Based on PowerAuth stack product version, for example `2017.11`.
 - `${BUILD_NUMBER}` - Current Unix timestamp (seconds).
 
 Resulting tag name may look like this: `2017.11.1511954657`.
