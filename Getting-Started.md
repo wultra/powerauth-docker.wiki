@@ -1,7 +1,5 @@
 ![](./assets/powerauth-docker-blue.png)
 
-# Docker Images for PowerAuth 2.0
-
 ## Prerequisites
 
 - **Docker.** (version 17.3.1+) Obviously, you need Docker to use our Docker images. :-) Docker is easy to install, follow the [official documentation](https://docs.docker.com/engine/getstarted/step_one/).
