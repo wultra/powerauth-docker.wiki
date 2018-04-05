@@ -19,7 +19,7 @@ It looks like this:
 
 In the default configuration, with mock `powerauth-data-adapter.war` image, you can use user with any username (for example, `demo`), with static password `test`.
 
-For payments and operations required 2FA, there is an SMS OTP enabled by default. SMS code is stored in the database. By default, you can connect to it using following credentials:
+For payments and operations that require 2FA, there is an SMS OTP enabled by default. SMS code is stored in the database. By default, you can connect to it using following credentials:
 
 | parameter | value |
 |---|---|
