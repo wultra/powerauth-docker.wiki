@@ -14,3 +14,5 @@ You should see a demo app that has three features:
 - Login demo (simple OAuth 2.0 dance).
 
 It looks like this:
+
+![Preview](https://raw.githubusercontent.com/wiki/lime-company/powerauth-docker/resources/images/pa-webflow-demo-app.png)
