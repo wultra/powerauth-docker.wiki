@@ -16,3 +16,16 @@ You should see a demo app that has three features:
 It looks like this:
 
 ![Preview](https://raw.githubusercontent.com/wiki/lime-company/powerauth-docker/resources/images/pa-webflow-demo-app.png)
+
+In the default configuration, with mock `powerauth-data-adapter.war` image, you can use user with any username (for example, `demo`), with static password `test`.
+
+For payments and operations required 2FA, there is an SMS OTP enabled by default. SMS code is stored in the database. By default, you can connect to it using following credentials:
+
+| parameter | value |
+|---|---|
+| URL | `jdbc:mysql://localhost:23376/powerauth` |
+| username | `root` |
+| password | `root` |
+| table name | `da_sms_authorization` |
+
+You need to order records by `timestamp_created` column to see only the latest SMS OTP codes. The SMS OTP code is stored in column `authorization_code`.
