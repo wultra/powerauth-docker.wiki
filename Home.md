@@ -7,5 +7,5 @@ This is the wiki page for Docker deployment of a complete PowerAuth infrastructu
 
 Following topics are covered:
 
-- [Getting Started](Getting-Started.html)
-- [Hardware Requirements](Hardware-Requirements.html)
+- [Getting Started](Getting-Started)
+- [Hardware Requirements](Hardware-Requirements)

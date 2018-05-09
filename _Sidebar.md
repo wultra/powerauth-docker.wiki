@@ -1,7 +1,7 @@
 **Using Docker Images**
 
 - [Home](./)
-- [Getting Started](./Getting-Started.html)
-- [Basic Testing](./Basic-Testing.html)
-- [Hardware Requirements](./Hardware-Requirements.html)
-- [Special Configurations](./Special-Configurations.html)
+- [Getting Started](./Getting-Started)
+- [Basic Testing](./Basic-Testing)
+- [Hardware Requirements](./Hardware-Requirements)
+- [Special Configurations](./Special-Configurations)
