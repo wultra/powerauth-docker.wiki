@@ -1,3 +1,8 @@
+---
+layout: page
+title: Special Configurations
+---
+
 During our deployments, we have found that some customers need couple extra configurations that are not really suitable for product extensions. This chapter covers these briefly.
 
 ## Logging to both `catalina.out` and `stdout`

@@ -1,3 +1,8 @@
+---
+layout: page
+title: Basic Testing
+---
+
 You can use our basic "testing kit" to test if the deployment of Docker images was correct.
 
 Follow these steps:

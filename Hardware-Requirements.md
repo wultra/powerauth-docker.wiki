@@ -1,3 +1,8 @@
+---
+layout: page
+title: Hardware Requirements
+---
+
 The HW requirements for the default Docker images are very low and any current commodity hardware will be able to run the software nicely. If in doubt, use following HW configuration:
 
 - 4GB RAM
