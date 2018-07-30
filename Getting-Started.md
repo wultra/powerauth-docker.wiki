@@ -23,57 +23,31 @@ First, clone the repository with Docker related files:
 $ git clone https://github.com/lime-company/powerauth-docker.git
 ```
 
-### 2. Add Required Software
+### 2. Download Docker Images
 
-Then, add following files in the cloned repository:
-
-- WAR files with required PowerAuth applications, see `deploy/images/readme.txt` for details.
-- JAR files with JDBC drivers required for JPA connectivity, see `deploy/lib/readme.txt` for details.
-
-_Note: While you need to provide Oracle JDBC driver, we do not provide Docker images with Oracle database. Driver file (`ojdbc6.jar`) is mainly required in a real production database, in case applications are configured so that they point to a production Oracle DB._
+Launch following command to obtain latest versions of PowerAuth Docker images:
+```
+docker pull powerauth/server
+docker pull powerauth/push-server
+docker pull powerauth/server-mysql
+docker pull powerauth/push-mysql
+```
 
 ### 3. Configure
 
-If you don't not do anything with the configuration, everything will just work on your local machine.
-
-Each application has a context XML file (see `deploy/conf` folder), where you can configure properties for your particular instance. See the documentation of the respective applications to learn about the meaning of properties.
-
-In case you would like to run PowerAuth stack with provided MySQL images for Docker, you may also need to customize MySQL init scripts stored in `deploy/data/mysql` (only in case you would like to pre-populate database with data).
+If you don't do anything with the configuration, everything will just work on your local machine. However if you need to change the Docker images, see: [Building-Docker-Images](./Building-Docker-Images).
 
 Note that by default, MySQL images are mounted to `/var/lib/powerauth/**` path, that does not have to be accessible. To customize MySQL instance in containers (root password, host folder mapping), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example (to use volatile `/tmp/powerauth/**` folders):
 
 ```sh
 POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
-POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
-POWERAUTH_WEBFLOW_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push
 docker-compose up -d
 ```
 
-Finally, you can edit PowerAuth Admin users by modifying `deploy/data/ldap/ldap-local.ldiff` file.
+### 4. Run
 
-### 4. Build
-
-Run `build.sh` command from the root of the repository, wait for the images to be built.
-
-```sh
-$ sh build.sh
-```
-
-This will build all images, tagged as `latest` (latest tag is always produced) and also `${PRODUCT_VERSION}.${BUILD_NUMBER}`. By default, following values are used:
-
-- `${PRODUCT_VERSION}` - Based on PowerAuth stack product version, for example `2017.11`.
-- `${BUILD_NUMBER}` - Current Unix timestamp (seconds).
-
-Resulting tag name may look like this: `2017.11.1511954657`.
-
-You may override the tag name by overriding either:
-
-- `BUILD` variable - `BUILD=1 sh build.sh` will result in tags `latest` and `2017.11.1`.
-- `TAG` variable - `TAG=1.0.1 sh build.sh` will result in tags `latest` and `1.0.1`.
-
-### 5. Run
-
-Run Docker Compose in the root folder:
+Run Docker Compose in the root folder where you cloned project `powerauth-docker` from git:
 
 ```sh
 $ docker-compose up -d
