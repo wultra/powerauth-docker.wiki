@@ -34,7 +34,7 @@ _Note: While you need to provide Oracle JDBC driver, we do not provide Docker im
 
 ### 3. Configure
 
-If you don't not do anything with the configuration, everything will just work on your local machine.
+If you don't do anything with the configuration, everything will just work on your local machine.
 
 Each application has a context XML file (see `deploy/conf` folder), where you can configure properties for your particular instance. See the documentation of the respective applications to learn about the meaning of properties.
 
