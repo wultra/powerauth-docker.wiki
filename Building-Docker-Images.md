@@ -3,7 +3,7 @@ layout: page
 title: Building Docker Images
 ---
 
-This document will help you get started with PowerAuth in just couple minutes, using deployment in [Docker](https://docs.docker.com).
+This document describes how to build [Docker](https://docs.docker.com) images.
 
 ## Prerequisites
 
