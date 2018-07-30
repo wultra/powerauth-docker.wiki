@@ -48,6 +48,15 @@ POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 docker-compose up -d
 ```
 
+In case you want to include Web Flow, use:
+
+```sh
+POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
+docker-compose up -d
+```
+
 Finally, you can edit PowerAuth Admin users by modifying `deploy/data/ldap/ldap-local.ldiff` file.
 
 ### 4. Build
@@ -79,6 +88,12 @@ $ docker-compose up -d
 ```
 
 See `docker-compose.yml` for the default configuration.
+
+In case you want to run the whole PowerAuth stack including Web Flow, you can use:
+
+```sh
+$ docker-compose up -d -f docker-compose-pa-all.yml
+```
 
 ## License
 
