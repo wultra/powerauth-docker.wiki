@@ -54,7 +54,7 @@ In case you want to include Web Flow, use:
 POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
 POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
-docker-compose up -d
+docker-compose up -d -f docker-compose-pa-all.yml
 ```
 
 Finally, you can edit PowerAuth Admin users by modifying `deploy/data/ldap/ldap-local.ldiff` file.
