@@ -5,5 +5,5 @@
 - [Basic Testing](./Basic-Testing)
 - [Hardware Requirements](./Hardware-Requirements)
 - [Building Docker Images](./Building-Docker-Images)
-- [Docker Image Testing](./Docker-Image-Testing)
+- [Built Docker Image Testing](./Built-Docker-Images-Testing)
 - [Special Configurations](./Special-Configurations)
