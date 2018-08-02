@@ -9,7 +9,7 @@ Follow these steps:
 
 1. Follow the [Getting-Started instructions](./Getting-Started)
 
-2. Access URL: [http://localhost:20010/powerauth-admin/login](./http://localhost:20010/powerauth-admin/login)
+2. Access URL: [http://localhost:20010/powerauth-admin/login](http://localhost:20010/powerauth-admin/login)
 
 3. Login with username: `admin`, password: `admin`:
 
