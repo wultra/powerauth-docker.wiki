@@ -35,7 +35,7 @@ docker pull powerauth/push-mysql
 
 ### 3. Configure
 
-If you don't do anything with the configuration, everything will just work on your local machine. However if you need to change the Docker images, see: [Building-Docker-Images](./Building-Docker-Images).
+If you don't do anything with the configuration, everything will just work on your local machine. However if you need to change the Docker images, see: [Building Docker Images](./Building-Docker-Images).
 
 Note that by default, MySQL images are mounted to `/var/lib/powerauth/**` path, that does not have to be accessible. To customize MySQL instance in containers (root password, host folder mapping), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example (to use volatile `/tmp/powerauth/**` folders):
 
