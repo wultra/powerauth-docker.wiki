@@ -7,10 +7,11 @@ You can use our basic "testing kit" to test if the building and deployment of co
 
 Follow these steps:
 
-1. Download and unpack `powerauth-webflow-testing.zip` file from the [release](https://github.com/lime-company/powerauth-docker/releases) section.
-2. If needed, modify properties in `application.properties` file.
-3. Start the application by `sh start.sh` command.
-4. Open [http://localhost:8888](http://localhost:8888) in browser.
+1. Follow the instructions in section [Building-Docker-Images](./Building-Docker-Images) and start Docker  containers using Docker Compose file `docker-compose-pa-all.yml`.
+2. Download and unpack `powerauth-webflow-testing.zip` file from the [release](https://github.com/lime-company/powerauth-docker/releases) section.
+3. If needed, modify properties in `application.properties` file.
+4. Start the application by `sh start.sh` command.
+5. Open [http://localhost:8888](http://localhost:8888) in browser.
 
 You should see a demo app that has three features:
 
