@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Docker Image Testing
+title: Built Docker Images Testing
 ---
 
 You can use our basic "testing kit" to test if the building and deployment of complete PowerAuth stack Docker images was correct.
