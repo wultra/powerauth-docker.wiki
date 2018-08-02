@@ -9,5 +9,5 @@ Follow these steps:
 1. Follow the [Getting-Started instructions](./Getting-Started)
 2. Access URL: [http://localhost:20010/powerauth-admin/login](./http://localhost:20010/powerauth-admin/login)
 3. Login with username: `admin`, password: `admin`
-4. Create a new application.
+4. Create a new application, specify a name, e.g. `test`.
 5. The application is created with generated master public key, application key and application secret.
