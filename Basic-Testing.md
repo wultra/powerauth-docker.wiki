@@ -7,7 +7,7 @@ You can test whether the deployment of basic Docker images was correct.
 
 Follow these steps:
 
-1. Follow the [Getting-Started instructions](./Getting-Started)
+1. Follow the [Getting Started instructions](./Getting-Started)
 
 2. Access URL: [http://localhost:20010/powerauth-admin/login](http://localhost:20010/powerauth-admin/login)
 
