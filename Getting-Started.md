@@ -41,7 +41,7 @@ Note that by default, MySQL images are mounted to `/var/lib/powerauth/**` path, 
 
 ```sh
 POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
-POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 docker-compose up -d
 ```
 
