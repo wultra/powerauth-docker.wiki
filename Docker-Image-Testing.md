@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Web Flow Testing
+title: Docker Image Testing
 ---
 
 You can use our basic "testing kit" to test if the building and deployment of complete PowerAuth stack Docker images was correct.
