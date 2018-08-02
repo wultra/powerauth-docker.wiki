@@ -92,7 +92,7 @@ See `docker-compose.yml` for the default configuration.
 In case you want to run the whole PowerAuth stack including Web Flow, you can use:
 
 ```sh
-$ docker-compose up -d -f docker-compose-pa-all.yml
+$ docker-compose -f docker-compose-pa-all.yml up -d 
 ```
 
 ## License
