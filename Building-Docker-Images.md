@@ -53,7 +53,7 @@ In case you want to include Web Flow, use:
 ```sh
 POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
 POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
-POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
+POWERAUTH_WEBFLOW_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
 docker-compose -f docker-compose-pa-all.yml up -d 
 ```
 
