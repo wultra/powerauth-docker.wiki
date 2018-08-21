@@ -20,7 +20,7 @@ To install PowerAuth 2.0 stack in your Docker instance, perform following steps:
 First, clone the repository with Docker related files:
 
 ```sh
-$ git clone https://github.com/lime-company/powerauth-docker.git
+$ git clone https://github.com/wultra/powerauth-docker.git
 ```
 
 ### 2. Download Docker Images
