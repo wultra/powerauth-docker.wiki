@@ -13,7 +13,11 @@ This document will help you get started with PowerAuth in just couple minutes, u
 
 ## Step By Step Start
 
-To install PowerAuth 2.0 stack in your Docker instance, perform following steps:
+To install PowerAuth 2.0 stack in your Docker instance, perform following steps.
+
+There are two possible scenarios described below you can choose from:
+- Get basic PowerAuth Docker images which include PowerAuth Server and PowerAuth Push Server
+- Get the whole PowerAuth stack Docker images which also include PowerAuth Web Flow
 
 ### 1. Download
 
@@ -33,9 +37,21 @@ docker pull powerauth/server-mysql
 docker pull powerauth/push-mysql
 ```
 
+In case you want to download the whole PowerAuth stack including Web Flow, add:
+```
+docker pull powerauth/webflow
+docker pull powerauth/nextstep
+docker pull powerauth/data-adapter
+docker pull powerauth/webflow-mysql
+```
+
 ### 3. Configure
 
 If you don't do anything with the configuration, everything will just work on your local machine. However if you need to change the Docker images, see: [Building Docker Images](./Building-Docker-Images).
+
+### 4. Run
+
+Run Docker Compose in the root folder where you cloned project `powerauth-docker` from git:
 
 Note that by default, MySQL images are mounted to `/var/lib/powerauth/**` path, that does not have to be accessible. To customize MySQL instance in containers (root password, host folder mapping), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example (to use volatile `/tmp/powerauth/**` folders):
 
@@ -45,15 +61,16 @@ POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 docker-compose up -d
 ```
 
-### 4. Run
-
-Run Docker Compose in the root folder where you cloned project `powerauth-docker` from git:
+In case you want to run the whole PowerAuth stack including Web Flow, use:
 
 ```sh
-$ docker-compose up -d
+POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
+POWERAUTH_WEBFLOW_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
+docker-compose -f docker-compose-pa-all.yml up -d 
 ```
 
-See `docker-compose.yml` for the default configuration.
+Note that running whole PowerAuth stack will require at least 8 GB of RAM memory available for Docker.
 
 ## License
 
