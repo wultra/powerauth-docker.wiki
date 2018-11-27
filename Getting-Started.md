@@ -126,7 +126,7 @@ _Note: All databases are already created with the correct structure and contain 
 
 ### 5. Configure System For Testing
 
-#### Create Mobile App Credentials
+#### 5.1 Create Mobile App Credentials
 
 Before you create your first mobile app or customize our Mobile token app, you need to obtain the application credentials.
 
@@ -145,7 +145,7 @@ These values need to be embedded in mobile application and used for PowerAuth Mo
 
 _Note: The newly created application has also it's numeric ID - this is later referred to as `appId`._
 
-#### Configure Push Server
+#### 5.2 Configure Push Server
 
 In order to configure APNs and FCM messages, you need to follow these steps:
 
@@ -188,7 +188,7 @@ curl --request POST \
 }'
 ```
 
-#### Start the Testing App
+#### 5.3 Start the Testing App
 
 To test the complex web federated login via Web Flow, you can use our testing tool. Follow these steps:
 
@@ -201,7 +201,7 @@ To test the complex web federated login via Web Flow, you can use our testing to
     - `java -Dserver.port=8888 -XX:+IgnoreUnrecognizedVMOptions --add-modules=java.xml.bind -jar powerauth-webflow-client.war`
 4. Open the testing tool on http://localhost:8888/ address.
 
-#### Authorize Demo Payment
+#### 5.4 Authorize Demo Payment
 
 You can also try to create a new payment. The default instance of Data Adapter component, that is used to customize the authentication behavior, uses the following setup:
 
@@ -402,11 +402,11 @@ The response of this command will look something like this:
 
 Copy the `operationId` value (`9133b4c0-89e6-43e5-91fe-8ce8e714d1dc`), paste it in the second tab of the testing web application (into "Operation ID" field on the "Authorization" tab) and click "Authorize" button. Proceed with login and SMS code verification as if you created a new payment via the testing web application UI.
 
-#### Compile and Customize Mobile Token App
+#### 5.5 Compile and Customize Mobile Token App
 
 _Please follow our private documentation for this step._
 
-#### Create a New Mobile Token Activation
+#### 5.6 Create a New Mobile Token Activation
 
 To create a Mobile Token activation, you need to:
 
