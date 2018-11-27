@@ -201,6 +201,8 @@ To test the complex web federated login via Web Flow, you can use our testing to
     - `java -Dserver.port=8888 -XX:+IgnoreUnrecognizedVMOptions --add-modules=java.xml.bind -jar powerauth-webflow-client.war`
 4. Open the testing tool on http://localhost:8888/ address.
 
+#### Authorize Demo Payment
+
 You can also try to create a new payment. The default instance of Data Adapter component, that is used to customize the authentication behavior, uses the following setup:
 
 - it accepts any username
@@ -208,7 +210,197 @@ You can also try to create a new payment. The default instance of Data Adapter c
 - it uses "test" as a password for all users
 - writes the SMS codes to `powerauth.da_sms_authorization` table (`authorization_code`) column of the "PowerAuth Web Flow DB" database.
 
-Therefore, you can just submit the default form, enter any user ID as username (for example `tester`), use "test" as the password, and lookup the correct SMS code in the database
+Therefore, you can just submit the default form, enter any user ID as username (for example `tester`), use "test" as the password, and lookup the correct SMS code in the database.
+
+Alternatively, you can create a payment via API - use the following command to create a new operation:
+
+```sh
+curl --request POST \
+  --url http://localhost:13010/powerauth-nextstep/operation \
+  --header 'content-type: application/json' \
+  --data '{
+  "requestObject": {
+    "operationName": "authorize_payment",
+    "operationId": null,
+    "operationData": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+    "params": [],
+    "formData": {
+      "title": {
+        "id": "operation.title",
+        "value": null
+      },
+      "greeting": {
+        "id": "operation.greeting",
+        "value": null
+      },
+      "summary": {
+        "id": "operation.summary",
+        "value": null
+      },
+      "config": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": null,
+          "valueFormatType": "DATE",
+          "formattedValue": null,
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        }		
+      ],
+      "dynamicDataLoaded": false,
+      "userInput": {}
+    }
+  }
+}'
+```
+
+The response of this command will look something like this:
+
+```json
+{
+	"status": "OK",
+	"responseObject": {
+		"operationId": "9133b4c0-89e6-43e5-91fe-8ce8e714d1dc",
+		"operationName": "authorize_payment",
+		"result": "CONTINUE",
+		"resultDescription": null,
+		"timestampCreated": "2018-11-27T17:37:25+0000",
+		"timestampExpires": "2018-11-27T17:42:25+0000",
+		"operationData": null,
+		"steps": [{
+			"authMethod": "USER_ID_ASSIGN",
+			"params": []
+		}, {
+			"authMethod": "USERNAME_PASSWORD_AUTH",
+			"params": []
+		}],
+		"formData": {
+			"title": {
+				"id": "operation.title",
+				"message": null
+			},
+			"greeting": {
+				"id": "operation.greeting",
+				"message": null
+			},
+			"summary": {
+				"id": "operation.summary",
+				"message": null
+			},
+			"config": [],
+			"banners": [],
+			"parameters": [{
+				"type": "AMOUNT",
+				"id": "operation.amount",
+				"label": null,
+				"valueFormatType": "AMOUNT",
+				"formattedValue": null,
+				"amount": 100,
+				"currency": "CZK",
+				"currencyId": "operation.currency"
+			}, {
+				"type": "KEY_VALUE",
+				"id": "operation.account",
+				"label": null,
+				"valueFormatType": "ACCOUNT",
+				"formattedValue": null,
+				"value": "238400856/0300"
+			}, {
+				"type": "KEY_VALUE",
+				"id": "operation.dueDate",
+				"label": null,
+				"valueFormatType": "DATE",
+				"formattedValue": null,
+				"value": "2017-06-29"
+			}, {
+				"type": "NOTE",
+				"id": "operation.note",
+				"label": null,
+				"valueFormatType": "TEXT",
+				"formattedValue": null,
+				"note": "Utility Bill Payment - 05/2017"
+			}, {
+				"type": "NOTE",
+				"id": "operation.note",
+				"label": null,
+				"valueFormatType": "TEXT",
+				"formattedValue": null,
+				"note": "Utility Bill Payment - 05/2017"
+			}, {
+				"type": "NOTE",
+				"id": "operation.note",
+				"label": null,
+				"valueFormatType": "TEXT",
+				"formattedValue": null,
+				"note": "Utility Bill Payment - 05/2017"
+			}, {
+				"type": "NOTE",
+				"id": "operation.note",
+				"label": null,
+				"valueFormatType": "TEXT",
+				"formattedValue": null,
+				"note": "Utility Bill Payment - 05/2017"
+			}],
+			"dynamicDataLoaded": false,
+			"userInput": {}
+		},
+		"expired": false
+	}
+}
+```
+
+Copy the `operationId` value (`9133b4c0-89e6-43e5-91fe-8ce8e714d1dc`), paste it in the second tab of the testing web application (into "Operation ID" field on the "Authorization" tab) and click "Authorize" button. Proceed with login and SMS code verification as if you created a new payment via the testing web application UI.
 
 #### Compile and Customize Mobile Token App
 
