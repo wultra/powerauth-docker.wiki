@@ -13,64 +13,245 @@ This document will help you get started with PowerAuth in just couple minutes, u
 
 ## Step By Step Start
 
-To install PowerAuth 2.0 stack in your Docker instance, perform following steps.
+To install PowerAuth stack in your Docker instance, perform following steps.
 
 There are two possible scenarios described below you can choose from:
-- Get basic PowerAuth Docker images which include PowerAuth Server and PowerAuth Push Server
-- Get the whole PowerAuth stack Docker images which also include PowerAuth Web Flow
+
+- Full Installation
+    - Get the whole PowerAuth stack Docker images which also include PowerAuth Web Flow.
+    - Suitable for full deployments and quick easy testing.
+- Basic Installation
+    - Get the basic PowerAuth Docker images which include PowerAuth Server and PowerAuth Push Server.
+    - Suitable for the use-case of the mobile banking security.
 
 ### 1. Download
 
 First, clone the repository with Docker related files:
 
 ```sh
-$ git clone https://github.com/wultra/powerauth-docker.git
+git clone https://github.com/wultra/powerauth-docker.git
 ```
 
 ### 2. Download Docker Images
 
 Launch following command to obtain latest versions of PowerAuth Docker images:
-```
+
+#### Full Installation
+
+```sh
 docker pull powerauth/server
 docker pull powerauth/push-server
 docker pull powerauth/server-mysql
 docker pull powerauth/push-mysql
-```
-
-In case you want to download the whole PowerAuth stack including Web Flow, add:
-```
 docker pull powerauth/webflow
 docker pull powerauth/nextstep
 docker pull powerauth/data-adapter
 docker pull powerauth/webflow-mysql
 ```
 
-### 3. Configure
+#### Basic Installation
 
-If you don't do anything with the configuration, everything will just work on your local machine. However if you need to change the Docker images, see: [Building Docker Images](./Building-Docker-Images).
+```sh
+docker pull powerauth/server
+docker pull powerauth/push-server
+docker pull powerauth/server-mysql
+docker pull powerauth/push-mysql
+```
+
+### 3. Configure Docker Images
+
+If you don't do anything with the configuration, everything will just work on your local machine. However, if you need to change the Docker images (which is recommended for the production deployment), see: [Building Docker Images](./Building-Docker-Images).
 
 ### 4. Run
 
-Run Docker Compose in the root folder where you cloned project `powerauth-docker` from git:
+Run the Docker Compose in the root folder of your cloned project.
 
-Note that by default, MySQL images are mounted to `/var/lib/powerauth/**` path, that does not have to be accessible. To customize MySQL instance in containers (root password, host folder mapping), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example (to use volatile `/tmp/powerauth/**` folders):
+By default, the MySQL images are mounted to `/var/lib/powerauth/**` path. This path does not have to be accessible on your system. To customize MySQL instance in containers (root password, host folder mapping, etc.), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example to use volatile `/tmp/powerauth/**` folders.
+
+For full installation with volatile MySQL folders, use following command:
 
 ```sh
+cd powerauth-docker
+POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
+POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
+POWERAUTH_WEBFLOW_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
+docker-compose -f docker-compose-pa-all.yml up -d
+```
+
+_Note: Running whole PowerAuth stack will require at least 8 GB of RAM memory available for Docker._
+
+For basic installation, you can use:
+
+```sh
+cd powerauth-docker
 POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
 POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 docker-compose up -d
 ```
 
-In case you want to run the whole PowerAuth stack including Web Flow, use:
+After you start the Docker images, following databases and applications are available.
+
+#### MySQL Databases
+
+| Name                     | JDBC Path                              | Username | Password |
+|--------------------------|----------------------------------------|----------|----------|
+| PowerAuth Server DB      | jdbc:mysql://localhost:23316/powerauth | root     | root     |
+| PowerAuth Push Server DB | jdbc:mysql://localhost:23336/powerauth | root     | root     |
+| PowerAuth Web Flow DB    | jdbc:mysql://localhost:23376/powerauth | root     | root     |
+
+_Note: All databases are already created with the correct structure and contain necessary configuration._
+
+#### Applications
+
+| Application            | Important Paths             | URL                                                                  |
+|------------------------|-----------------------------|----------------------------------------------------------------------|
+| PowerAuth Server       | SOAP endpoint               | http://localhost:20010/powerauth-server/soap                         |
+|                        | WSDL path                   | http://localhost:20010/powerauth-server/soap/service.wsdl            |
+| PowerAuth Admin        | Web GUI                     | http://localhost:20010/powerauth-admin                               |
+| PowerAuth Push Server  | Web GUI                     | http://localhost:20030/powerauth-push-server                         |
+|                        | Status URL                  | http://192.168.5.107:20030/powerauth-push-server/push/service/status |
+|                        | Swagger Documentation       | http://localhost:20030/powerauth-push-server/swagger-ui.html         |
+| PowerAuth Web Flow     | Base URL                    | http://localhost:13030/powerauth-webflow                             |
+|                        | Status URL                  | http://localhost:13030/powerauth-webflow/api/service/status          |
+|                        | Swagger Documentation       | http://localhost:13030/powerauth-webflow/swagger-ui.html             |
+|                        | OAuth 2.0 Authorization URL | http://localhost:13030/powerauth-webflow/oauth/authorize             |
+|                        | OAuth 2.0 Token URL         | http://localhost:13030/powerauth-webflow/oauth/token                 |
+|                        | User Profile Resource URL   | http://localhost:13030/powerauth-webflow/api/secure/profile/me       |
+| PowerAuth Next Step    | Base URL                    | http://localhost:13010/powerauth-nextstep                            |
+|                        | Swagger Documentation       | http://localhost:13010/powerauth-nextstep/swagger-ui.html            |
+|                        | Status URL                  | http://localhost:13010/powerauth-nextstep/api/service/status         |
+| PowerAuth Data Adapter | Base URL                    | http://localhost:13050/powerauth-data-adapter                        |
+|                        | Swagger Documentation       | http://localhost:13050/powerauth-data-adapter/swagger-ui.html        |
+|                        | Status URL                  | http://localhost:13050/powerauth-data-adapter/api/service/status     |
+
+### 5. Configure System For Testing
+
+#### Create Mobile App Credentials
+
+Before you create your first mobile app or customize our Mobile token app, you need to obtain the application credentials.
+
+To do so, you need to:
+
+1. Open PowerAuth Admin: http://localhost:20010/powerauth-admin (use `admin` username with `admin` password).
+2. Enter some application name and click "Submit". We suggest using comma-separated lowercase names, such as `wultra-mtoken`.
+
+You can now see a new application and default application version credentials:
+
+- Master Server Public Key (application specific)
+- Application Key (version specific)
+- Application Secret (version specific)
+
+These values need to be embedded in mobile application and used for PowerAuth Mobile SDK initialization.
+
+_Note: The newly created application has also it's numeric ID - this is later referred to as `appId`._
+
+#### Configure Push Server
+
+In order to configure APNs and FCM messages, you need to follow these steps:
+
+1. Open PowerAuth Push Server Web GUI: http://localhost:20030/powerauth-push-server
+2. Click "Add application".
+3. Select the application you created in PowerAuth Server (`wultra-mtoken`) and click "Select".
+4. Click "Configure" in APNs and FCM settings.
+    - For iOS, you need to obtain following information from the [Apple Developer Portal](https://developer.apple.com):
+        - Team ID
+        - Key ID
+        - Bundle ID _(note: used as the "topic")_
+        - APNs private key file _(note: a file with `*.p8` extension)_
+    - For Android, you need to obtain following information from the [Firebase Console]():
+        - Package Name (as an identifier of the Android application)
+        - Server key _(note: the current Push Server version uses FCM legacy API - this will change in upcoming version)_
+
+To test the push notifications later, you can call the following comand - don't forget to replace the `appId` and your `userId`:
 
 ```sh
-POWERAUTH_MYSQL_PATH=/tmp/powerauth/mysql \
-POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
-POWERAUTH_WEBFLOW_MYSQL_PATH=/tmp/powerauth/mysql-webflow \
-docker-compose -f docker-compose-pa-all.yml up -d 
+curl --request POST \
+  --url http://localhost:20030/powerauth-push-server/push/message/send \
+  --header 'content-type: application/json' \
+  --data '{
+  "requestObject": {
+    "appId": 1,
+    "userId": "user123456",
+    "message": {
+      "attributes": {
+        "personal": false,
+        "silent": false
+      },
+      "body": {
+        "badge": 0,
+        "body": "Hello world!",
+        "sound": "default",
+        "title": "This is a testing push message."
+      }
+    }
+  }
+}'
 ```
 
-Note that running whole PowerAuth stack will require at least 8 GB of RAM memory available for Docker.
+#### Start the Testing App
+
+To test the complex web federated login via Web Flow, you can use our testing tool. Follow these steps:
+
+1. Download and unpack `powerauth-webflow-testing.zip` file from the releases:
+    - https://github.com/lime-company/powerauth-docker/releases
+2. Review the `application.properties` file.
+    - _Note: If you use the default values for the configuration, everything will just work._
+    - _Note: By default, Web Flow uses a demo OAuth 2.0 credentials "democlient" / "changeme"._
+3. Start the testing tool with:
+    - `java -Dserver.port=8888 -XX:+IgnoreUnrecognizedVMOptions --add-modules=java.xml.bind -jar powerauth-webflow-client.war`
+4. Open the testing tool on http://localhost:8888/ address.
+
+You can also try to create a new payment. The default instance of Data Adapter component, that is used to customize the authentication behavior, uses the following setup:
+
+- it accepts any username
+- it maps the username to user ID (1:1)
+- it uses "test" as a password for all users
+- writes the SMS codes to `powerauth.da_sms_authorization` table (`authorization_code`) column of the "PowerAuth Web Flow DB" database.
+
+Therefore, you can just submit the default form, enter any user ID as username (for example `tester`), use "test" as the password, and lookup the correct SMS code in the database
+
+#### Compile and Customize Mobile Token App
+
+_Please follow our private documentation for this step._
+
+#### Create a New Mobile Token Activation
+
+To create a Mobile Token activation, you need to:
+
+1. Open PowerAuth Admin: http://localhost:20010/powerauth-admin (use `admin` username with `admin` password).
+2. Click "Activations" tab in the top navigation menu.
+3. Enter any valid user ID.
+    - _Note: The user ID is any unique user identifier (string) of a particular user in your system. Generally, this is the same ID that you use for the logged in user in the Internet banking, for exampe. For testing purposes, you can use arbitrary user ID, for example `tester`._
+4. On the "New Activation" screen, select a desired application (`wultra-mtoken`) from the dropdown and click "Create Activation".
+5. Scan the activation QR code with the mobile application that uses PowerAuth and wait for the activation to complete.
+    - _Note: The mobile app needs to be compiled with the correct application credentials for this to work._
+6. After the mobile app exchanges keys, refresh the page in the web browser.
+    - _Note: You can use the icon next to "New Client Activation"._
+7. Review the "Activation Fingerprint" and click the "Commit" button.
+
+At this point, the cryptographic element in the Mobile token is active and ready to be used. However, you also need to set the newly created activation as the preferred one for the operation approval. To do so, you need to:
+
+1. Copy the "Activation ID" of the committed activation from the PowerAuth Admin.
+2. Call following command from the command-line (use correct `userId` and `activationId` value):
+
+```sh
+curl --request POST \
+  --url http://localhost:13010/powerauth-nextstep/user/auth-method \
+  --header 'content-type: application/json' \
+  --data '{
+    "requestObject" : {
+        "userId": "tester",
+        "authMethod": "POWERAUTH_TOKEN",
+        "config": {
+            "activationId": "6b767ce6-bf39-40c1-956f-a2322ba6f667"
+        }
+    }
+}'
+```
+
+If you now try to approve payment with the `tester` user, Mobile token should be offerred as an option.
+
+####
 
 ## License
 

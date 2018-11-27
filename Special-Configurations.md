@@ -37,3 +37,14 @@ spec:
           - name: TZ
             value: Europe/Prague
 ```
+
+## Random Number Generator (RNG) Performance
+
+Docker images run in a very constrained environment compared to running on a physical machine. As a result, random number generators (RNG) have trouble gathering enough entropy and as a result, startup time of our Docker images can be very slow.
+
+To fix that, you can use [`haveged`](https://github.com/harbur/docker-haveged) image that provides an entropy gathering service:
+
+```sh
+# HAVEGED_VERSION=1.7c-1
+docker run --privileged -d harbur/haveged:${HAVEGED_VERSION}
+```
