@@ -66,7 +66,7 @@ If you don't do anything with the configuration, everything will just work on yo
 
 Run the Docker Compose in the root folder of your cloned project.
 
-By default, the MySQL images are mounted to `/var/lib/powerauth/**` path. This path does not have to be accessible on your system. To customize MySQL instance in containers (root password, host folder mapping, etc.), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example to use volatile `/tmp/powerauth/**` folders.
+_Note: By default, the MySQL images are mounted to `/var/lib/powerauth/**` path. This path does not have to be accessible on your system. To customize MySQL instance in containers (root password, host folder mapping, etc.), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example to use volatile `/tmp/powerauth/**` folders. We use this trick in the following steps..._
 
 For the full installation with volatile MySQL folders, use the following command:
 
