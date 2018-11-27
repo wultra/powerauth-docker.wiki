@@ -13,7 +13,7 @@ This document will help you get started with PowerAuth in just couple minutes, u
 
 ## Step By Step Start
 
-To install PowerAuth stack in your Docker instance, perform following steps.
+To install PowerAuth stack in your Docker instance, perform the following steps.
 
 There are two possible scenarios described below you can choose from:
 
@@ -34,7 +34,7 @@ git clone https://github.com/wultra/powerauth-docker.git
 
 ### 2. Download Docker Images
 
-Launch following command to obtain latest versions of PowerAuth Docker images:
+Launch the following command to obtain latest versions of PowerAuth Docker images:
 
 #### Full Installation
 
@@ -68,7 +68,7 @@ Run the Docker Compose in the root folder of your cloned project.
 
 By default, the MySQL images are mounted to `/var/lib/powerauth/**` path. This path does not have to be accessible on your system. To customize MySQL instance in containers (root password, host folder mapping, etc.), you can change the related environment variables in `.env` file. You can always override these variables while launching `docker-compose up` command as well, for example to use volatile `/tmp/powerauth/**` folders.
 
-For full installation with volatile MySQL folders, use following command:
+For the full installation with volatile MySQL folders, use the following command:
 
 ```sh
 cd powerauth-docker
@@ -89,7 +89,7 @@ POWERAUTH_PUSH_MYSQL_PATH=/tmp/powerauth/mysql-push \
 docker-compose up -d
 ```
 
-After you start the Docker images, following databases and applications are available.
+After you start the Docker images, the following databases and applications are available.
 
 #### MySQL Databases
 
@@ -153,12 +153,12 @@ In order to configure APNs and FCM messages, you need to follow these steps:
 2. Click "Add application".
 3. Select the application you created in PowerAuth Server (`wultra-mtoken`) and click "Select".
 4. Click "Configure" in APNs and FCM settings.
-    - For iOS, you need to obtain following information from the [Apple Developer Portal](https://developer.apple.com):
+    - For iOS, you need to obtain the following information from the [Apple Developer Portal](https://developer.apple.com):
         - Team ID
         - Key ID
         - Bundle ID _(note: used as the "topic")_
         - APNs private key file _(note: a file with `*.p8` extension)_
-    - For Android, you need to obtain following information from the [Firebase Console]():
+    - For Android, you need to obtain the following information from the [Firebase Console]():
         - Package Name (as an identifier of the Android application)
         - Server key _(note: the current Push Server version uses FCM legacy API - this will change in upcoming version)_
 
@@ -424,7 +424,7 @@ To create a Mobile Token activation, you need to:
 At this point, the cryptographic element in the Mobile token is active and ready to be used. However, you also need to set the newly created activation as the preferred one for the operation approval. To do so, you need to:
 
 1. Copy the "Activation ID" of the committed activation from the PowerAuth Admin.
-2. Call following command from the command-line (use correct `userId` and `activationId` value):
+2. Call the following command from the command-line (use correct `userId` and `activationId` value):
 
 ```sh
 curl --request POST \
