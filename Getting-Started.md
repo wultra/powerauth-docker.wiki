@@ -296,7 +296,7 @@ curl --request POST \
           "valueFormatType": "TEXT",
           "formattedValue": null,
           "note": "Utility Bill Payment - 05/2017"
-        }		
+        }        
       ],
       "dynamicDataLoaded": false,
       "userInput": {}
@@ -309,94 +309,94 @@ The response of this command will look something like this:
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"operationId": "9133b4c0-89e6-43e5-91fe-8ce8e714d1dc",
-		"operationName": "authorize_payment",
-		"result": "CONTINUE",
-		"resultDescription": null,
-		"timestampCreated": "2018-11-27T17:37:25+0000",
-		"timestampExpires": "2018-11-27T17:42:25+0000",
-		"operationData": null,
-		"steps": [{
-			"authMethod": "USER_ID_ASSIGN",
-			"params": []
-		}, {
-			"authMethod": "USERNAME_PASSWORD_AUTH",
-			"params": []
-		}],
-		"formData": {
-			"title": {
-				"id": "operation.title",
-				"message": null
-			},
-			"greeting": {
-				"id": "operation.greeting",
-				"message": null
-			},
-			"summary": {
-				"id": "operation.summary",
-				"message": null
-			},
-			"config": [],
-			"banners": [],
-			"parameters": [{
-				"type": "AMOUNT",
-				"id": "operation.amount",
-				"label": null,
-				"valueFormatType": "AMOUNT",
-				"formattedValue": null,
-				"amount": 100,
-				"currency": "CZK",
-				"currencyId": "operation.currency"
-			}, {
-				"type": "KEY_VALUE",
-				"id": "operation.account",
-				"label": null,
-				"valueFormatType": "ACCOUNT",
-				"formattedValue": null,
-				"value": "238400856/0300"
-			}, {
-				"type": "KEY_VALUE",
-				"id": "operation.dueDate",
-				"label": null,
-				"valueFormatType": "DATE",
-				"formattedValue": null,
-				"value": "2017-06-29"
-			}, {
-				"type": "NOTE",
-				"id": "operation.note",
-				"label": null,
-				"valueFormatType": "TEXT",
-				"formattedValue": null,
-				"note": "Utility Bill Payment - 05/2017"
-			}, {
-				"type": "NOTE",
-				"id": "operation.note",
-				"label": null,
-				"valueFormatType": "TEXT",
-				"formattedValue": null,
-				"note": "Utility Bill Payment - 05/2017"
-			}, {
-				"type": "NOTE",
-				"id": "operation.note",
-				"label": null,
-				"valueFormatType": "TEXT",
-				"formattedValue": null,
-				"note": "Utility Bill Payment - 05/2017"
-			}, {
-				"type": "NOTE",
-				"id": "operation.note",
-				"label": null,
-				"valueFormatType": "TEXT",
-				"formattedValue": null,
-				"note": "Utility Bill Payment - 05/2017"
-			}],
-			"dynamicDataLoaded": false,
-			"userInput": {}
-		},
-		"expired": false
-	}
+    "status": "OK",
+    "responseObject": {
+        "operationId": "9133b4c0-89e6-43e5-91fe-8ce8e714d1dc",
+        "operationName": "authorize_payment",
+        "result": "CONTINUE",
+        "resultDescription": null,
+        "timestampCreated": "2018-11-27T17:37:25+0000",
+        "timestampExpires": "2018-11-27T17:42:25+0000",
+        "operationData": null,
+        "steps": [{
+            "authMethod": "USER_ID_ASSIGN",
+            "params": []
+        }, {
+            "authMethod": "USERNAME_PASSWORD_AUTH",
+            "params": []
+        }],
+        "formData": {
+            "title": {
+                "id": "operation.title",
+                "message": null
+            },
+            "greeting": {
+                "id": "operation.greeting",
+                "message": null
+            },
+            "summary": {
+                "id": "operation.summary",
+                "message": null
+            },
+            "config": [],
+            "banners": [],
+            "parameters": [{
+                "type": "AMOUNT",
+                "id": "operation.amount",
+                "label": null,
+                "valueFormatType": "AMOUNT",
+                "formattedValue": null,
+                "amount": 100,
+                "currency": "CZK",
+                "currencyId": "operation.currency"
+            }, {
+                "type": "KEY_VALUE",
+                "id": "operation.account",
+                "label": null,
+                "valueFormatType": "ACCOUNT",
+                "formattedValue": null,
+                "value": "238400856/0300"
+            }, {
+                "type": "KEY_VALUE",
+                "id": "operation.dueDate",
+                "label": null,
+                "valueFormatType": "DATE",
+                "formattedValue": null,
+                "value": "2017-06-29"
+            }, {
+                "type": "NOTE",
+                "id": "operation.note",
+                "label": null,
+                "valueFormatType": "TEXT",
+                "formattedValue": null,
+                "note": "Utility Bill Payment - 05/2017"
+            }, {
+                "type": "NOTE",
+                "id": "operation.note",
+                "label": null,
+                "valueFormatType": "TEXT",
+                "formattedValue": null,
+                "note": "Utility Bill Payment - 05/2017"
+            }, {
+                "type": "NOTE",
+                "id": "operation.note",
+                "label": null,
+                "valueFormatType": "TEXT",
+                "formattedValue": null,
+                "note": "Utility Bill Payment - 05/2017"
+            }, {
+                "type": "NOTE",
+                "id": "operation.note",
+                "label": null,
+                "valueFormatType": "TEXT",
+                "formattedValue": null,
+                "note": "Utility Bill Payment - 05/2017"
+            }],
+            "dynamicDataLoaded": false,
+            "userInput": {}
+        },
+        "expired": false
+    }
 }
 ```
 
