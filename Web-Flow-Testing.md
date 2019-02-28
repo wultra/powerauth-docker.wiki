@@ -1,7 +1,8 @@
----
-layout: page
-title: Web Flow Testing
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Web-Flow-Testing**
+
+**Please use the new developer portal to access documentation.**
+***
 
 You can use our basic "testing kit" to test if the building and deployment of complete PowerAuth stack Docker images was correct.
 

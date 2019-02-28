@@ -1,7 +1,8 @@
----
-layout: page
-title: Basic Testing
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/**
+
+**Please use the new developer portal to access documentation.**
+***
 
 You can test whether the deployment of basic Docker images was correct.
 

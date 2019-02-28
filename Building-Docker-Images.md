@@ -1,7 +1,8 @@
----
-layout: page
-title: Building Docker Images
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Building-Docker-Images**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This document describes how to build [Docker](https://docs.docker.com) images.
 

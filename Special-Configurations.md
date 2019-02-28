@@ -1,7 +1,8 @@
----
-layout: page
-title: Special Configurations
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Special-Configurations**
+
+**Please use the new developer portal to access documentation.**
+***
 
 During our deployments, we have found that some customers need couple extra configurations that are not really suitable for product extensions. This chapter covers these briefly.
 

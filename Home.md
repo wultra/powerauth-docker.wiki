@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Docker Images
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This is the wiki page for Docker deployment of a complete PowerAuth infrastructure.
 

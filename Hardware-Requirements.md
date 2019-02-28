@@ -1,7 +1,8 @@
----
-layout: page
-title: Hardware Requirements
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Hardware-Requirements**
+
+**Please use the new developer portal to access documentation.**
+***
 
 The HW requirements for the default Docker images are low and current commodity hardware will be able to run the software nicely. If in doubt, use following HW configuration.
 

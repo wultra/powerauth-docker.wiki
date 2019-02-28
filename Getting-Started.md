@@ -1,7 +1,8 @@
----
-layout: page
-title: Getting Started
----
+***
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Getting-Started**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This document will help you get started with PowerAuth in just couple minutes, using deployment in [Docker](https://docs.docker.com).
 
