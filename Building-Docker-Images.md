@@ -1,5 +1,5 @@
 ***
-**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-docker/Building-Docker-Images**
+**PowerAuth Docker documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-docker/Building-Docker-Images**
 
 **Please use the new developer portal to access documentation.**
 ***
